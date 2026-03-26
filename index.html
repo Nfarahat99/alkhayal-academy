@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أكاديمية الخيال – باقات إيواء الخيل</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #c8a84b;
+      --gold-light: #e8c96a;
+      --gold-dark: #9a7a2a;
+      --dark-blue: #1a2744;
+      --mid-blue: #243358;
+      --light-bg: #f8f5ee;
+      --white: #ffffff;
+      --red: #c0392b;
+      --green: #27ae60;
+      --silver: #9e9e9e;
+      --bronze: #cd7f32;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--light-bg);
+      color: #222;
+      direction: rtl;
+      overflow-x: hidden;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      background: linear-gradient(135deg, #0d1b35 0%, #1a2f5a 50%, #0d1b35 100%);
+      position: relative;
+      overflow: hidden;
+      padding: 0;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="40" fill="rgba(200,168,75,0.05)"/><circle cx="80" cy="80" r="50" fill="rgba(200,168,75,0.03)"/></svg>') center/cover;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 60px 24px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .logo-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-icon {
+      width: 110px;
+      height: 110px;
+      background: linear-gradient(145deg, #c8a84b, #9a7a2a);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 32px rgba(200,168,75,0.4);
+      font-size: 52px;
+      color: white;
+    }
+
+    .logo-text-ar {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--gold-light);
+      text-shadow: 0 2px 12px rgba(200,168,75,0.5);
+      letter-spacing: 1px;
+    }
+
+    .logo-text-en {
+      font-size: 1rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.7);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .hero-badge {
+      background: radial-gradient(circle, #c0392b 60%, #922b21 100%);
+      color: white;
+      border-radius: 50%;
+      width: 130px;
+      height: 130px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 24px rgba(192,57,43,0.5), 0 0 0 6px rgba(192,57,43,0.2);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 6px 24px rgba(192,57,43,0.5), 0 0 0 6px rgba(192,57,43,0.2); }
+      50% { box-shadow: 0 6px 32px rgba(192,57,43,0.7), 0 0 0 12px rgba(192,57,43,0.1); }
+    }
+
+    .hero-badge .pct { font-size: 2.4rem; font-weight: 900; line-height: 1; }
+    .hero-badge .label { font-size: 0.75rem; font-weight: 600; opacity: 0.9; }
+
+    .hero-title {
+      text-align: center;
+    }
+
+    .hero-title h1 {
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      font-weight: 900;
+      color: var(--gold-light);
+      text-shadow: 0 2px 16px rgba(200,168,75,0.4);
+      line-height: 1.3;
+    }
+
+    .hero-title p {
+      font-size: 1.15rem;
+      color: rgba(255,255,255,0.8);
+      margin-top: 10px;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: white;
+      padding: 14px 36px;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(200,168,75,0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+      font-family: 'Cairo', sans-serif;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(200,168,75,0.5); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--gold-light);
+      padding: 13px 36px;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 2px solid var(--gold);
+      transition: all 0.2s;
+      font-family: 'Cairo', sans-serif;
+      cursor: pointer;
+    }
+
+    .btn-outline:hover { background: var(--gold); color: white; }
+
+    .hero-wave {
+      width: 100%;
+      line-height: 0;
+      margin-top: 20px;
+    }
+
+    .hero-wave svg { display: block; width: 100%; }
+
+    /* ===== SECTION COMMON ===== */
+    .section { padding: 60px 24px; }
+    .section-title {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .section-title h2 {
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 900;
+      color: var(--dark-blue);
+      position: relative;
+      display: inline-block;
+    }
+    .section-title h2::after {
+      content: '';
+      display: block;
+      width: 60%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      border-radius: 2px;
+      margin: 10px auto 0;
+    }
+    .section-title p { color: #666; margin-top: 12px; font-size: 1.05rem; }
+
+    /* ===== PACKAGES ===== */
+    .packages-bg {
+      background: linear-gradient(180deg, #fff 0%, #f0ebe0 100%);
+    }
+
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 32px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .pkg-card {
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.12);
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative;
+      background: white;
+    }
+
+    .pkg-card:hover { transform: translateY(-6px); box-shadow: 0 16px 56px rgba(0,0,0,0.18); }
+
+    .pkg-card.featured {
+      transform: scale(1.03);
+      box-shadow: 0 12px 56px rgba(200,168,75,0.3);
+    }
+    .pkg-card.featured:hover { transform: scale(1.03) translateY(-6px); }
+
+    .pkg-header {
+      padding: 28px 24px 20px;
+      text-align: center;
+      position: relative;
+    }
+
+    .pkg-header.gold-header {
+      background: linear-gradient(135deg, #c8a84b 0%, #9a7a2a 100%);
+    }
+    .pkg-header.silver-header {
+      background: linear-gradient(135deg, #7f8c8d 0%, #4a5568 100%);
+    }
+    .pkg-header.bronze-header {
+      background: linear-gradient(135deg, #cd7f32 0%, #8b5e1a 100%);
+    }
+
+    .pkg-badge-popular {
+      position: absolute;
+      top: -1px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--red);
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 18px;
+      border-radius: 0 0 12px 12px;
+    }
+
+    .pkg-icon { font-size: 2.8rem; margin-bottom: 8px; }
+
+    .pkg-name {
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: white;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+
+    .pkg-subtitle {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.85);
+      margin-top: 4px;
+    }
+
+    .pkg-price-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .pkg-price-old {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.6);
+      text-decoration: line-through;
+    }
+
+    .pkg-price-new {
+      font-size: 2rem;
+      font-weight: 900;
+      color: white;
+      background: rgba(0,0,0,0.2);
+      padding: 4px 16px;
+      border-radius: 12px;
+    }
+
+    .pkg-price-new span { font-size: 1rem; font-weight: 600; }
+
+    .pkg-body {
+      padding: 24px;
+    }
+
+    .pkg-services-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .pkg-services {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pkg-services li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: #333;
+      line-height: 1.5;
+    }
+
+    .pkg-services li .check {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      font-size: 0.7rem;
+      color: white;
+    }
+
+    .check.gold-check { background: var(--gold); }
+    .check.silver-check { background: #7f8c8d; }
+    .check.bronze-check { background: var(--bronze); }
+
+    .pkg-footer {
+      padding: 20px 24px 28px;
+      text-align: center;
+    }
+
+    .pkg-cta {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      border-radius: 50px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s;
+      font-family: 'Cairo', sans-serif;
+      border: none;
+      cursor: pointer;
+    }
+
+    .pkg-cta.gold-cta { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: white; }
+    .pkg-cta.silver-cta { background: linear-gradient(135deg, #7f8c8d, #4a5568); color: white; }
+    .pkg-cta.bronze-cta { background: linear-gradient(135deg, var(--bronze), #8b5e1a); color: white; }
+    .pkg-cta:hover { opacity: 0.9; transform: scale(1.02); }
+
+    /* ===== EXTRAS ===== */
+    .extras-bg {
+      background: linear-gradient(135deg, #1a2744 0%, #243358 100%);
+    }
+
+    .extras-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .extras-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(200,168,75,0.25);
+      border-radius: 16px;
+      padding: 28px 24px;
+      backdrop-filter: blur(8px);
+    }
+
+    .extras-card h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid rgba(200,168,75,0.3);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .extras-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .extras-table tr {
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .extras-table tr:last-child { border-bottom: none; }
+
+    .extras-table td {
+      padding: 9px 4px;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.85);
+    }
+
+    .extras-table td:last-child {
+      text-align: left;
+      color: var(--gold-light);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* ===== WHY US ===== */
+    .why-bg { background: #fff; }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .why-item {
+      text-align: center;
+      padding: 28px 16px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #fdfaf3, #f5edd8);
+      border: 1px solid rgba(200,168,75,0.2);
+      transition: transform 0.2s;
+    }
+
+    .why-item:hover { transform: translateY(-4px); }
+
+    .why-icon {
+      font-size: 2.8rem;
+      margin-bottom: 12px;
+    }
+
+    .why-item h4 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--dark-blue);
+      margin-bottom: 6px;
+    }
+
+    .why-item p {
+      font-size: 0.85rem;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    /* ===== CONTACT ===== */
+    .contact-bg {
+      background: linear-gradient(135deg, #0d1b35 0%, #1a2f5a 100%);
+    }
+
+    .contact-inner {
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .contact-inner h2 {
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      font-weight: 900;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+    }
+
+    .contact-inner p {
+      color: rgba(255,255,255,0.75);
+      font-size: 1.05rem;
+      margin-bottom: 36px;
+    }
+
+    .contact-phones {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .phone-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: white;
+      padding: 14px 28px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: 1.15rem;
+      font-weight: 700;
+      box-shadow: 0 4px 20px rgba(200,168,75,0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    .phone-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(200,168,75,0.5); }
+
+    .phone-btn .ph-icon { font-size: 1.3rem; }
+
+    .whatsapp-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #25d366;
+      color: white;
+      padding: 14px 32px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: 1.1rem;
+      font-weight: 700;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.3);
+      transition: transform 0.2s;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    .whatsapp-btn:hover { transform: translateY(-2px); }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #080f1e;
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 24px;
+      font-size: 0.85rem;
+    }
+
+    footer span { color: var(--gold); }
+
+    /* ===== STICKY CTA ===== */
+    .sticky-cta {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sticky-btn {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      transition: transform 0.2s;
+    }
+
+    .sticky-btn:hover { transform: scale(1.1); }
+    .sticky-wa { background: #25d366; }
+    .sticky-ph { background: var(--gold); }
+
+    /* ===== RIBBON ===== */
+    .ribbon-wrap {
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-dark));
+      padding: 12px 0;
+      overflow: hidden;
+    }
+
+    .ribbon-inner {
+      display: flex;
+      gap: 60px;
+      animation: marquee 18s linear infinite;
+      white-space: nowrap;
+    }
+
+    .ribbon-inner span {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: white;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ===== COMPARISON TABLE ===== */
+    .compare-bg { background: #f8f5ee; }
+
+    .compare-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      overflow-x: auto;
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.1);
+    }
+
+    .compare-table th {
+      padding: 16px 20px;
+      font-size: 1rem;
+      font-weight: 800;
+      color: white;
+    }
+
+    .compare-table th:first-child { background: var(--dark-blue); }
+    .compare-table th.gold-th { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); }
+    .compare-table th.silver-th { background: linear-gradient(135deg, #7f8c8d, #4a5568); }
+    .compare-table th.bronze-th { background: linear-gradient(135deg, var(--bronze), #8b5e1a); }
+
+    .compare-table td {
+      padding: 13px 20px;
+      font-size: 0.9rem;
+      color: #333;
+      border-bottom: 1px solid #e8e0d0;
+      text-align: center;
+    }
+
+    .compare-table td:first-child { text-align: right; font-weight: 600; color: var(--dark-blue); background: #faf7f0; }
+    .compare-table tr:nth-child(even) td { background: #f5f0e8; }
+    .compare-table tr:nth-child(even) td:first-child { background: #f0ebe0; }
+
+    .check-yes { color: #27ae60; font-size: 1.1rem; }
+    .check-no { color: #ccc; font-size: 1.1rem; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .packages-grid { grid-template-columns: 1fr; }
+      .pkg-card.featured { transform: none; }
+      .pkg-card.featured:hover { transform: translateY(-4px); }
+      .hero-inner { padding: 40px 16px 30px; }
+      .section { padding: 48px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== STICKY BUTTONS ===== -->
+<div class="sticky-cta">
+  <a href="https://wa.me/966556427331" class="sticky-btn sticky-wa" title="واتساب">💬</a>
+  <a href="tel:0556427331" class="sticky-btn sticky-ph" title="اتصال">📞</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-inner">
+    <!-- Logo -->
+    <div class="logo-wrap">
+      <div class="logo-icon">🐎</div>
+      <div class="logo-text-ar">أكاديمية الخيال</div>
+      <div class="logo-text-en">AL-KHAYAL ACADEMY</div>
+    </div>
+
+    <!-- Badge -->
+    <div class="hero-badge">
+      <div class="label">خصم</div>
+      <div class="pct">30%</div>
+      <div class="label">بمناسبة الافتتاح</div>
+    </div>
+
+    <!-- Title -->
+    <div class="hero-title">
+      <h1>باقات إيواء الخيل<br/>في أكاديمية الخيال</h1>
+      <p>رعاية متكاملة واحترافية لخيولك بأيدي خبراء متخصصين</p>
+    </div>
+
+    <!-- CTA -->
+    <div class="hero-cta">
+      <a href="#packages" class="btn-primary">استعرض الباقات</a>
+      <a href="#contact" class="btn-outline">تواصل معنا</a>
+    </div>
+  </div>
+  <div class="hero-wave">
+    <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="#f8f5ee"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ===== RIBBON ===== -->
+<div class="ribbon-wrap">
+  <div class="ribbon-inner">
+    <span>🐎 رعاية متكاملة للخيل</span>
+    <span>⭐ خصم 30% بمناسبة الافتتاح</span>
+    <span>🏆 باقات ذهبية وفضية وبرونزية</span>
+    <span>📞 احجز الآن: 0556427331</span>
+    <span>🐎 رعاية متكاملة للخيل</span>
+    <span>⭐ خصم 30% بمناسبة الافتتاح</span>
+    <span>🏆 باقات ذهبية وفضية وبرونزية</span>
+    <span>📞 احجز الآن: 0556427331</span>
+  </div>
+</div>
+
+<!-- ===== WHY US ===== -->
+<section class="section why-bg">
+  <div class="section-title">
+    <h2>لماذا أكاديمية الخيال؟</h2>
+    <p>نقدم أعلى معايير الرعاية والاحترافية لخيولك</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-item">
+      <div class="why-icon">🏅</div>
+      <h4>خبرة احترافية</h4>
+      <p>فريق متخصص من أفضل خبراء رعاية الخيل</p>
+    </div>
+    <div class="why-item">
+      <div class="why-icon">🏠</div>
+      <h4>بوكسات مستقلة</h4>
+      <p>إيواء في بوكسات معزولة بتهوية كاملة وراحة تامة</p>
+    </div>
+    <div class="why-item">
+      <div class="why-icon">🥗</div>
+      <h4>تغذية متوازنة</h4>
+      <p>برامج غذائية معتمدة تناسب كل حصان</p>
+    </div>
+    <div class="why-item">
+      <div class="why-icon">💊</div>
+      <h4>متابعة صحية</h4>
+      <p>تحصينات دورية ومتابعة مستمرة للحالة الصحية</p>
+    </div>
+    <div class="why-item">
+      <div class="why-icon">📱</div>
+      <h4>موقع متابعة</h4>
+      <p>منصة خاصة لمتابعة خيولك وحجز المواعيد</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PACKAGES ===== -->
+<section class="section packages-bg" id="packages">
+  <div class="section-title">
+    <h2>باقات إيواء الخيل</h2>
+    <p>اختر الباقة المناسبة لاحتياجات خيولك</p>
+  </div>
+
+  <div class="packages-grid">
+
+    <!-- GOLD -->
+    <div class="pkg-card featured">
+      <div class="pkg-header gold-header">
+        <div class="pkg-badge-popular">الأكثر طلباً</div>
+        <div class="pkg-icon">🥇</div>
+        <div class="pkg-name">الباقة الذهبية</div>
+        <div class="pkg-subtitle">عناية متكاملة للخيل</div>
+        <div class="pkg-price-wrap">
+          <div class="pkg-price-old">3500 ر</div>
+          <div class="pkg-price-new">2500 <span>ر</span></div>
+        </div>
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-services-title">الخدمات المقدمة</div>
+        <ul class="pkg-services">
+          <li><span class="check gold-check">✓</span> إيواء في بوكس مستقل عازل للحرارة مع تهوية كاملة</li>
+          <li><span class="check gold-check">✓</span> تقديم 7 وجبات يومياً موزعة بعد كل صلاة + وجبة 10 صباحاً و10 مساءً</li>
+          <li><span class="check gold-check">✓</span> توزيع الوجبات: 3 وجبات عليقة + وجبتان برسيم + 2 كيس رودس كامل يومياً</li>
+          <li><span class="check gold-check">✓</span> تقديم العلف ضمن البرنامج الغذائي المعتمد (شعير/برسيم/ذرة/علف جواد/رودس)</li>
+          <li><span class="check gold-check">✓</span> تنظيف البوكس مرتين يومياً</li>
+          <li><span class="check gold-check">✓</span> توفير الماء النظيف بشكل دائم</li>
+          <li><span class="check gold-check">✓</span> تمشية الخيل أو إخراجه 4 مرات للبادوك أسبوعياً</li>
+          <li><span class="check gold-check">✓</span> متابعة التحصينات والحالة الصحية بشكل مستمر</li>
+          <li><span class="check gold-check">✓</span> تقرير أسبوعي عن حالة الخيل وصحته</li>
+          <li><span class="check gold-check">✓</span> علاج الإصابات الخفيفة عند الحاجة</li>
+          <li><span class="check gold-check">✓</span> العناية بنظافة الخيل والترويش 3 مرات أسبوعياً بأجود أنواع الشامبوهات</li>
+          <li><span class="check gold-check">✓</span> تجديل وتزيين شعر الخيل مرة أسبوعياً</li>
+          <li><span class="check gold-check">✓</span> حماية وجه الحصان من الذباب باستخدام القناع</li>
+          <li><span class="check gold-check">✓</span> إعادة تطبيع الخيل للعادات السيئة</li>
+          <li><span class="check gold-check">✓</span> تنظيف الحافر 4 مرات بالأسبوع</li>
+          <li><span class="check gold-check">✓</span> تزيين الحافر والاهتمام بصحته وحمايته</li>
+          <li><span class="check gold-check">✓</span> تشغيل احترافي للخيل وتجهيزه للبطولات</li>
+          <li><span class="check gold-check">✓</span> خدمة تسريج الخيل للخيال</li>
+          <li><span class="check gold-check">✓</span> تقليم الحوافر شهرياً مع تحذية دورية للخيل</li>
+          <li><span class="check gold-check">✓</span> موقع خاص لمتابعة الخيل وحجز المواعيد</li>
+        </ul>
+      </div>
+      <div class="pkg-footer">
+        <a href="tel:0556427331" class="pkg-cta gold-cta">احجز الباقة الذهبية</a>
+      </div>
+    </div>
+
+    <!-- SILVER -->
+    <div class="pkg-card">
+      <div class="pkg-header silver-header">
+        <div class="pkg-icon">🥈</div>
+        <div class="pkg-name">الباقة الفضية</div>
+        <div class="pkg-subtitle">عناية متوازنة للخيل</div>
+        <div class="pkg-price-wrap">
+          <div class="pkg-price-old">2300 ر</div>
+          <div class="pkg-price-new">1800 <span>ر</span></div>
+        </div>
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-services-title">الخدمات المقدمة</div>
+        <ul class="pkg-services">
+          <li><span class="check silver-check">✓</span> إيواء في بوكس مستقل مع تهوية مناسبة</li>
+          <li><span class="check silver-check">✓</span> تقديم 6 وجبات يومياً موزعة بعد الصلوات</li>
+          <li><span class="check silver-check">✓</span> توزيع الوجبات: 3 وجبات عليقة + وجبتان برسيم + نصف كيس رودس يومياً</li>
+          <li><span class="check silver-check">✓</span> تقديم العلف ضمن البرنامج الغذائي المعتمد</li>
+          <li><span class="check silver-check">✓</span> تقديم العلف: شعير/برسيم/علف جواد/رودس</li>
+          <li><span class="check silver-check">✓</span> تنظيف البوكس مرة يومياً</li>
+          <li><span class="check silver-check">✓</span> توفير الماء النظيف بشكل دائم</li>
+          <li><span class="check silver-check">✓</span> إخراج الخيل إلى البادوك مرتين أسبوعياً</li>
+          <li><span class="check silver-check">✓</span> متابعة الحالة العامة للخيل والإشراف عليه</li>
+          <li><span class="check silver-check">✓</span> تقرير شهري عن حالة الخيل وصحته</li>
+          <li><span class="check silver-check">✓</span> التنسيق مع البيطار للتقليم والتحذية</li>
+          <li><span class="check silver-check">✓</span> العناية بنظافة الخيل والترويش مرتين أسبوعياً</li>
+          <li><span class="check silver-check">✓</span> نزول للخيل 3 مرات بالأسبوع للبادوك</li>
+          <li><span class="check silver-check">✓</span> تنظيف الحافر 3 مرات بالأسبوع</li>
+          <li><span class="check silver-check">✓</span> حماية وجه الحصان من الذباب بالقناع</li>
+          <li><span class="check silver-check">✓</span> خدمة تسريج الخيل للخيال</li>
+          <li><span class="check silver-check">✓</span> موقع خاص لمتابعة الخيل وحجز المواعيد</li>
+        </ul>
+      </div>
+      <div class="pkg-footer">
+        <a href="tel:0556427331" class="pkg-cta silver-cta">احجز الباقة الفضية</a>
+      </div>
+    </div>
+
+    <!-- BRONZE -->
+    <div class="pkg-card">
+      <div class="pkg-header bronze-header">
+        <div class="pkg-icon">🥉</div>
+        <div class="pkg-name">الباقة البرونزية</div>
+        <div class="pkg-subtitle">الإيواء الأساسي</div>
+        <div class="pkg-price-wrap">
+          <div class="pkg-price-old">1750 ر</div>
+          <div class="pkg-price-new">1200 <span>ر</span></div>
+        </div>
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-services-title">الخدمات المقدمة</div>
+        <ul class="pkg-services">
+          <li><span class="check bronze-check">✓</span> إيواء الخيل في الإسطبل</li>
+          <li><span class="check bronze-check">✓</span> تقديم 5 وجبات يومياً موزعة بعد الصلوات</li>
+          <li><span class="check bronze-check">✓</span> توزيع الوجبات: وجبتان عليقة + وجبتان برسيم + ربع إلى نصف كيس رودس يومياً</li>
+          <li><span class="check bronze-check">✓</span> تقديم العلف ضمن البرنامج الغذائي المعتمد</li>
+          <li><span class="check bronze-check">✓</span> توفير الماء بشكل دائم</li>
+          <li><span class="check bronze-check">✓</span> تنظيف البوكس بشكل دوري</li>
+          <li><span class="check bronze-check">✓</span> ترويش الخيل مرة أسبوعياً</li>
+          <li><span class="check bronze-check">✓</span> الإشراف على الحالة الصحية للخيل</li>
+          <li><span class="check bronze-check">✓</span> نزول للخيل مرتين بالأسبوع للبادوك</li>
+          <li><span class="check bronze-check">✓</span> تنظيف الحافر 3 مرات بالأسبوع</li>
+          <li><span class="check bronze-check">✓</span> التنسيق مع البيطار للتقليم والتحذية</li>
+          <li><span class="check bronze-check">✓</span> خدمة تسريج الخيل للخيال</li>
+          <li><span class="check bronze-check">✓</span> متابعة عامة من طبيب مختص بالخيل</li>
+          <li><span class="check bronze-check">✓</span> موقع خاص لمتابعة الخيل وحجز المواعيد</li>
+        </ul>
+      </div>
+      <div class="pkg-footer">
+        <a href="tel:0556427331" class="pkg-cta bronze-cta">احجز الباقة البرونزية</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== COMPARISON TABLE ===== -->
+<section class="section compare-bg">
+  <div class="section-title">
+    <h2>مقارنة الباقات</h2>
+    <p>اختر الباقة الأنسب لاحتياجاتك</p>
+  </div>
+  <div class="compare-wrap">
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>الخدمة</th>
+          <th class="gold-th">🥇 الذهبية<br/><small>2500 ر</small></th>
+          <th class="silver-th">🥈 الفضية<br/><small>1800 ر</small></th>
+          <th class="bronze-th">🥉 البرونزية<br/><small>1200 ر</small></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>عدد الوجبات اليومية</td>
+          <td>7 وجبات</td>
+          <td>6 وجبات</td>
+          <td>5 وجبات</td>
+        </tr>
+        <tr>
+          <td>تنظيف البوكس</td>
+          <td>مرتان يومياً</td>
+          <td>مرة يومياً</td>
+          <td>دوري</td>
+        </tr>
+        <tr>
+          <td>الخروج للبادوك أسبوعياً</td>
+          <td>4 مرات</td>
+          <td>2-3 مرات</td>
+          <td>مرتان</td>
+        </tr>
+        <tr>
+          <td>الترويش والنظافة</td>
+          <td>3 مرات/أسبوع</td>
+          <td>مرتان/أسبوع</td>
+          <td>مرة/أسبوع</td>
+        </tr>
+        <tr>
+          <td>تقرير المتابعة</td>
+          <td>أسبوعي</td>
+          <td>شهري</td>
+          <td><span class="check-no">—</span></td>
+        </tr>
+        <tr>
+          <td>تنظيف الحافر</td>
+          <td>4 مرات/أسبوع</td>
+          <td>3 مرات/أسبوع</td>
+          <td>3 مرات/أسبوع</td>
+        </tr>
+        <tr>
+          <td>تزيين الشعر والتجديل</td>
+          <td><span class="check-yes">✓</span></td>
+          <td><span class="check-no">—</span></td>
+          <td><span class="check-no">—</span></td>
+        </tr>
+        <tr>
+          <td>تشغيل احترافي للبطولات</td>
+          <td><span class="check-yes">✓</span></td>
+          <td><span class="check-no">—</span></td>
+          <td><span class="check-no">—</span></td>
+        </tr>
+        <tr>
+          <td>علاج الإصابات الخفيفة</td>
+          <td><span class="check-yes">✓</span></td>
+          <td><span class="check-no">—</span></td>
+          <td><span class="check-no">—</span></td>
+        </tr>
+        <tr>
+          <td>موقع متابعة وحجز</td>
+          <td><span class="check-yes">✓</span></td>
+          <td><span class="check-yes">✓</span></td>
+          <td><span class="check-yes">✓</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===== EXTRAS ===== -->
+<section class="section extras-bg" id="extras">
+  <div class="section-title">
+    <h2 style="color: var(--gold-light);">الخدمات الإضافية</h2>
+    <p style="color: rgba(255,255,255,0.7);">خدمات متخصصة بأسعار منافسة</p>
+  </div>
+  <div class="extras-grid">
+
+    <!-- Additional Services -->
+    <div class="extras-card">
+      <h3>🌟 الخدمات الإضافية</h3>
+      <table class="extras-table">
+        <tr><td>تزيين شعر الخيل مع تجديله</td><td>100 ريال</td></tr>
+        <tr><td>تقليم الخيل مع الحذوة</td><td>200 ريال</td></tr>
+        <tr><td>تحصين الدود (أسكازين)</td><td>100 ريال</td></tr>
+        <tr><td>تحصين الملاريا الأصلي</td><td>150 ريال</td></tr>
+        <tr><td>منشط الكبد الأصلي</td><td>100 ريال</td></tr>
+        <tr><td>فحص دم للخيل</td><td>150 ريال</td></tr>
+        <tr><td>مستلزمات النظافة</td><td>100 ريال</td></tr>
+      </table>
+    </div>
+
+    <!-- Training Services -->
+    <div class="extras-card">
+      <h3>🏇 التدريب والترويض</h3>
+      <table class="extras-table">
+        <tr><td>عسف الخيل مع التوزين</td><td>4000 ريال</td></tr>
+        <tr><td>عسف الخيل وترويضه</td><td>2500 ريال</td></tr>
+        <tr><td>إعادة العسف والتطبيع</td><td>3500 ريال</td></tr>
+        <tr><td>تدريب عام للخيل</td><td>1200 ريال</td></tr>
+        <tr><td>تدريب متخصص للخيل</td><td>4000 ريال</td></tr>
+        <tr><td>تدريب الرمي بالسهام</td><td>1500 ريال</td></tr>
+        <tr><td>تدريب التقاط الأوتاد</td><td>3500 ريال</td></tr>
+      </table>
+    </div>
+
+    <!-- Beauty Services -->
+    <div class="extras-card">
+      <h3>✂️ خدمات التجميل</h3>
+      <table class="extras-table">
+        <tr><td>حلاقة الجمال للخيل</td><td>200 ريال</td></tr>
+      </table>
+      <br/>
+      <h3 style="margin-top: 20px;">📞 للحجز والاستفسار</h3>
+      <table class="extras-table">
+        <tr><td>الرقم الأول</td><td>0556427331</td></tr>
+        <tr><td>الرقم الثاني</td><td>0531999100</td></tr>
+      </table>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="section contact-bg" id="contact">
+  <div class="contact-inner">
+    <h2>احجز الآن ولا تفوّت العرض</h2>
+    <p>تواصل معنا لحجز الإيواء والاستفادة من خصم 30% بمناسبة الافتتاح — العرض لفترة محدودة!</p>
+    <div class="contact-phones">
+      <a href="tel:0556427331" class="phone-btn">
+        <span class="ph-icon">📞</span>
+        0556427331
+      </a>
+      <a href="tel:0531999100" class="phone-btn">
+        <span class="ph-icon">📞</span>
+        0531999100
+      </a>
+    </div>
+    <a href="https://wa.me/966556427331?text=أريد%20الاستفسار%20عن%20باقات%20إيواء%20الخيل" class="whatsapp-btn">
+      💬 تواصل عبر واتساب
+    </a>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <p>جميع الحقوق محفوظة &copy; 2025 — <span>أكاديمية الخيال | AL-KHAYAL ACADEMY</span></p>
+  <p style="margin-top: 6px;">للحجز والاستفسار: 0556427331 | 0531999100</p>
+</footer>
+
+</body>
+</html>
